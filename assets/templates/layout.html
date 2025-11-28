@@ -1,0 +1,42 @@
+{{define "main"}}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/static/pico.min.css" />
+    <link rel="shortcut icon" href="/static/favicon.ico" type="image/x-icon" />
+    <title>{{template "title" .}}</title>
+  </head>
+  <body>
+    <div class="container">
+      <nav>
+        <ul>
+          <li>
+            <strong
+              ><a href="/">Acme Corp </a
+              ><em
+                >{{with .User}} Welcome, {{.Name}}
+                <form action="users/logout" method="post">
+                  {{$.csrfField}}
+                  <button>Logout</button>
+                </form>
+                {{end}}</em
+              ></strong
+            >
+          </li>
+        </ul>
+        <ul>
+          {{with .User}}
+          <li><a href="/posts/create">Create</a></li>
+          {{end}} {{if not .User}}
+          <li><a href="/users/register">Register</a></li>
+          <li><a href="/users/login">Login</a></li>
+          {{end}}
+        </ul>
+      </nav>
+      {{template "content" .}}
+    </div>
+  </body>
+</html>
+{{end}}

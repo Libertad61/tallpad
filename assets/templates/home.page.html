@@ -1,0 +1,9 @@
+{{template "main" .}} {{define "title"}}All Posts{{end}} {{define "content"}}
+<h2>Posts List <small>({{.Count}})</small></h2>
+{{range .Posts}}
+<article {{.Id}}>
+  <h4>{{.Title}} <small>({{.Category}})</small></h4>
+  <h5>{{.Content}}</h5>
+  <small><time datetime="{{.CreatedAt}}">{{.CreatedAt}}</time></small>
+</article>
+{{end}} {{end}}

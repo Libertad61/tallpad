@@ -1,0 +1,22 @@
+{{template "main" .}} {{define "title"}}Register{{end}} {{define "content"}}
+<h2>Register User</h2>
+<form action="/users/register" method="post">
+  {{ .csrfField}}
+  <fieldset>
+    <label>
+      Name
+      <input name="name" placeholder="name" />
+    </label>
+    <label>
+      Email
+      <input type="email" name="email" placeholder="email" />
+    </label>
+    <label>
+      Password
+      <input type="password" name="password" placeholder="password" />
+    </label>
+  </fieldset>
+
+  <input type="submit" value="Register User" />
+</form>
+{{end}}

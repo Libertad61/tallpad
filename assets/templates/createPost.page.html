@@ -1,0 +1,28 @@
+{{template "main" .}} {{define "title"}}Create Post{{end}} {{define "content"}}
+<h2>Create Post</h2>
+<form action="/posts/create" method="post">
+  {{ .csrfField}}
+  <fieldset>
+    <label>
+      Title
+      <input name="title" placeholder="title" />
+    </label>
+    <label>
+      Category
+      <select name="category" aria-label="Select your category..." required>
+        <option selected disabled value="">Select your category...</option>
+        <option>Lifestyle</option>
+        <option>Technology</option>
+        <option>Cooking</option>
+        <option>Personal</option>
+        <option>Sexual</option>
+      </select>
+    </label>
+    <label>
+      Content
+      <textarea name="content" placeholder="content"></textarea>
+    </label>
+  </fieldset>
+  <input type="submit" value="Create Post" />
+</form>
+{{end}}

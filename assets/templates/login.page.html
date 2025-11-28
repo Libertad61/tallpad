@@ -1,0 +1,18 @@
+{{template "main" .}} {{define "title"}}Login{{end}} {{define "content"}}
+<h2>User Login</h2>
+<form action="/users/login" method="post">
+  {{ .csrfField}}
+  <fieldset>
+    <label>
+      Email
+      <input type="email" name="email" placeholder="email" />
+    </label>
+    <label>
+      Password
+      <input type="password" name="password" placeholder="password" />
+    </label>
+  </fieldset>
+
+  <input type="submit" value="Login" />
+</form>
+{{end}}
