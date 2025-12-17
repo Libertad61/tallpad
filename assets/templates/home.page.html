@@ -3,7 +3,7 @@
 <p><a href="/clear">Clear session</a></p>
 {{range .Posts}}
 <article {{.Id}}>
-  <h4>{{.Title}} <small>({{.Category}})</small></h4>
+  <h4>{{.Title}} <small>({{.Category}})</small> posted by: {{.Author_name}}</h4>
   <h5>{{.Content}}</h5>
   <small><time datetime="{{.CreatedAt}}">{{.CreatedAt}}</time></small>
 </article>

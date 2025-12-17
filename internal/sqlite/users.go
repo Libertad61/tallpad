@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"log"
 	"tallpad/internal/models"
+	"time"
 
 	"golang.org/x/crypto/bcrypt"
 )
@@ -17,8 +18,8 @@ func (m *UserModel) InsertUser(name, email, password string) error {
 	if err != nil {
 		return err
 	}
-	stmt := `insert into users (name, email, password) values(?,?,?)`
-	_, err = m.DB.Exec(stmt, name, email, passwordHash)
+	stmt := `insert into users (name, email, password, createdAt) values(?,?,?,?)`
+	_, err = m.DB.Exec(stmt, name, email, passwordHash, time.Now())
 	if err != nil {
 		return err
 	}
@@ -44,7 +45,7 @@ func (m *UserModel) Authenticate(email, password string) (int, error) {
 
 func (m *UserModel) Find(id int) (models.User, error) {
 	var u models.User
-	stmt := `select * from users where id = ?`
+	stmt := `select id,name,email,password from users where id = ?`
 	row := m.DB.QueryRow(stmt, id)
 	err := row.Scan(&u.Id, &u.Name, &u.Email, &u.Password)
 	if err != nil {

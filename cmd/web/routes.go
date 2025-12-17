@@ -7,7 +7,6 @@ func (app *app) routes() http.Handler {
 	fileServer := http.FileServer(http.Dir("/home/jm61/go/src/static/"))
 	mux.Handle("GET /static/", http.StripPrefix("/static", fileServer))
 	mux.HandleFunc("GET /", app.homeHandler)
-	//mux.HandleFunc("GET /posts/create", app.createPost)
 	mux.Handle("GET /posts/create", app.requireAuth(http.HandlerFunc(app.createPost)))
 	mux.Handle("POST /posts/create", app.requireAuth(http.HandlerFunc(app.storePost)))
 	mux.HandleFunc("GET /users/register", app.getRegister)

@@ -25,7 +25,7 @@ func (app *app) render(w http.ResponseWriter, r *http.Request, name string, data
 	if ok {
 		data["User"] = user
 	}
-
+	//fmt.Println("line 30 render", data["User"])
 	data["csrfField"] = csrf.TemplateField(r)
 
 	buffer := new(bytes.Buffer)
@@ -122,15 +122,12 @@ func (app *app) storeLogin(w http.ResponseWriter, r *http.Request) {
 	}
 
 	session, _ := app.store.Get(r, "posty")
-	//session, _ := app.session.Get(r, "posty")
 	session.Values["userId"] = id
 	err = session.Save(r, w)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	//app.AddFlash(r, w, "success", "You have successfully logged in!")
-	err = session.Save(r, w)
 	http.Redirect(w, r, "/", 302)
 }
 
