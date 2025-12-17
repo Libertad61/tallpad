@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"fmt"
 	"net/http"
 	"tallpad/internal/models"
 
@@ -37,6 +38,11 @@ func (app *app) render(w http.ResponseWriter, r *http.Request, name string, data
 }
 
 func (app *app) homeHandler(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/" {
+		http.NotFound(w, r)
+		return
+	}
+
 	posts, err := app.posts.GetAllPosts()
 	if err != nil {
 		http.Error(w, err.Error(), 500)
@@ -115,23 +121,29 @@ func (app *app) storeLogin(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	session, _ := app.session.Get(r, "posty")
+	session, _ := app.store.Get(r, "posty")
+	//session, _ := app.session.Get(r, "posty")
 	session.Values["userId"] = id
 	err = session.Save(r, w)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
+	//app.AddFlash(r, w, "success", "You have successfully logged in!")
+	err = session.Save(r, w)
 	http.Redirect(w, r, "/", 302)
 }
 
 func (app *app) storeLogout(w http.ResponseWriter, r *http.Request) {
-	session, _ := app.session.Get(r, "posty")
+	session, _ := app.store.Get(r, "posty")
+	//session, _ := app.session.Get(r, "posty")
 	delete(session.Values, "userId")
+	session.Options.MaxAge = -1
 	err := session.Save(r, w)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
+	fmt.Println("Session deleted")
 	http.Redirect(w, r, "/", 302)
 }

@@ -1,5 +1,6 @@
 {{template "main" .}} {{define "title"}}All Posts{{end}} {{define "content"}}
 <h2>Posts List <small>({{.Count}})</small></h2>
+<p><a href="/clear">Clear session</a></p>
 {{range .Posts}}
 <article {{.Id}}>
   <h4>{{.Title}} <small>({{.Category}})</small></h4>

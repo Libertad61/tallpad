@@ -10,6 +10,7 @@ import (
 	"github.com/gorilla/csrf"
 	"github.com/gorilla/sessions"
 	_ "github.com/mattn/go-sqlite3"
+	"github.com/michaeljs1990/sqlitestore"
 )
 
 type app struct {
@@ -17,6 +18,7 @@ type app struct {
 	users         *sqlite.UserModel
 	session       *sessions.CookieStore
 	templateCache TemplateCache
+	store         *sqlitestore.SqliteStore
 }
 
 func startDb() *sql.DB {
@@ -50,14 +52,22 @@ func main() {
 	session.Options.HttpOnly = true
 	session.Options.SameSite = http.SameSiteLaxMode
 	session.Options.MaxAge = 3600 * 1
+
 	CSRF := csrf.Protect(
 		[]byte("p6ayPdXaHdOR0rZ2jYu5feqKjrwxzeBY"),
 		csrf.TrustedOrigins([]string{
 			"localhost:8080",
 		}),
-	)
+		csrf.Path("/"))
 
 	db := startDb()
+	defer db.Close()
+
+	store, err := sqlitestore.NewSqliteStore("posts.db", "sessions", "/", 3600, []byte("p6ayPdXaHdOR0rZ2jYu5feqKjrwxzeBY"))
+	if err != nil {
+		panic(err)
+	}
+
 	app := app{
 		posts: &sqlite.PostModel{
 			DB: db,
@@ -67,6 +77,7 @@ func main() {
 		},
 		session:       session,
 		templateCache: templateCache,
+		store:         store,
 	}
 
 	srv := http.Server{
