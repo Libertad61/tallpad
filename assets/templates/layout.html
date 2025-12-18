@@ -17,7 +17,7 @@
               ><a href="/">Acme Corp </a
               ><em
                 >{{with .User}} Welcome, {{.Name}}
-                <form action="users/logout" method="post">
+                <form action="/users/logout" method="post">
                   {{$.csrfField}}
                   <button>Logout</button>
                 </form>

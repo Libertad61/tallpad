@@ -1,10 +1,9 @@
 {{template "main" .}} {{define "title"}}All Posts{{end}} {{define "content"}}
-<h2>Posts List <small>({{.Count}})</small></h2>
-<p><a href="/clear">Clear session</a></p>
+<p>Posts List <small>({{.Count}})</small></p>
 {{range .Posts}}
 <article {{.Id}}>
-  <h4>{{.Title}} <small>({{.Category}})</small> posted by: {{.Author_name}}</h4>
-  <h5>{{.Content}}</h5>
+  <p>{{.Title}} <small>({{.Category}})</small> posted by: {{.Author_name}}</p>
+  <p>{{.Content}}</p>
   <small><time datetime="{{.CreatedAt}}">{{.CreatedAt}}</time></small>
 </article>
 {{end}} {{end}}

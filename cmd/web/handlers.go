@@ -25,7 +25,6 @@ func (app *app) render(w http.ResponseWriter, r *http.Request, name string, data
 	if ok {
 		data["User"] = user
 	}
-	//fmt.Println("line 30 render", data["User"])
 	data["csrfField"] = csrf.TemplateField(r)
 
 	buffer := new(bytes.Buffer)
@@ -62,12 +61,15 @@ func (app *app) createPost(w http.ResponseWriter, r *http.Request) {
 }
 
 func (app *app) storePost(w http.ResponseWriter, r *http.Request) {
+	user, _ := r.Context().Value("user").(models.User)
+	fmt.Println("line 63 handlers: ", user.Id)
 	err := r.ParseForm()
 	if err != nil {
 		http.Error(w, err.Error(), 400)
 		return
 	}
 	err = app.posts.InsertPost(
+		user.Id,
 		r.PostForm.Get("title"),
 		r.PostForm.Get("category"),
 		r.PostForm.Get("content"),
@@ -76,7 +78,6 @@ func (app *app) storePost(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, err.Error(), 500)
 		return
 	}
-
 	http.Redirect(w, r, "/", http.StatusFound)
 }
 
@@ -132,8 +133,7 @@ func (app *app) storeLogin(w http.ResponseWriter, r *http.Request) {
 }
 
 func (app *app) storeLogout(w http.ResponseWriter, r *http.Request) {
-	session, _ := app.store.Get(r, "posty")
-	//session, _ := app.session.Get(r, "posty")
+	session, _ := app.session.Get(r, "posty")
 	delete(session.Values, "userId")
 	session.Options.MaxAge = -1
 	err := session.Save(r, w)

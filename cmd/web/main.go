@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/http"
 	"tallpad/internal/sqlite"
+	"time"
 
 	"github.com/gorilla/csrf"
 	"github.com/gorilla/sessions"
@@ -16,6 +17,7 @@ import (
 type app struct {
 	posts         *sqlite.PostModel
 	users         *sqlite.UserModel
+	cleanUp       *sqlite.CleanModel
 	session       *sessions.CookieStore
 	templateCache TemplateCache
 	store         *sqlitestore.SqliteStore
@@ -75,10 +77,17 @@ func main() {
 		users: &sqlite.UserModel{
 			DB: db,
 		},
+		cleanUp: &sqlite.CleanModel{
+			DB: db,
+		},
 		session:       session,
 		templateCache: templateCache,
 		store:         store,
 	}
+
+	stop := make(chan struct{})
+	// Start the cleanup goroutine (e.g., every 30 minutes)
+	go app.cleanUp.StartSessionCleanup(db, 10*time.Minute, stop)
 
 	srv := http.Server{
 		Addr:    ":8080",
