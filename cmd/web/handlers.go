@@ -86,7 +86,6 @@ func (app *app) getRegister(w http.ResponseWriter, r *http.Request) {
 }
 
 func (app *app) getLogin(w http.ResponseWriter, r *http.Request) {
-
 	app.render(w, r, "login.page.html", nil)
 }
 

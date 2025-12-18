@@ -2,7 +2,10 @@
 <p>Posts List <small>({{.Count}})</small></p>
 {{range .Posts}}
 <article {{.Id}}>
-  <p>{{.Title}} <small>({{.Category}})</small> posted by: {{.Author_name}}</p>
+  <p>
+    {{.Title}} <small>({{.Category}})</small> posted by:
+    <strong>{{.Author_name}}</strong>
+  </p>
   <p>{{.Content}}</p>
   <small><time datetime="{{.CreatedAt}}">{{.CreatedAt}}</time></small>
 </article>
